@@ -40,6 +40,9 @@ trials <- select(trials, subject_id, batch, trial_number,
 # Save anonymous version 
 write.csv(trials, here("data", "su2025_exp1a_trials-anon.csv"), row.names = FALSE)
 
+# ----------------------------------------------------------------------------- #
+# READ THE ANONYMIZED DATA 
+# ----------------------------------------------------------------------------- #
 
 # ------------- Keep only the participants who passed the catch trials ------------- #
 
