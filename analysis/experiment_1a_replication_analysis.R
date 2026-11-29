@@ -16,11 +16,13 @@ library(ggplot2) # functions for making plots
 library(lme4) # fits the statistical model glmer() that will be used 
 library(here) # builds file paths beginning from the su2025 folder 
 
+here()  # prints the folder R currently is working from (should ideally in in /su2025). 
+
 # ----------------------------------------------------------------------------- #
-# LOAD PACKAGES
+# READ THE DATA 
 # ----------------------------------------------------------------------------- #
 
-data_folder <- "~/Desktop/su2025/data/raw" # location of my CSV files are
+data_folder <- here("data", "raw")
 files <- list.files(data_folder, pattern = "_trials.csv", full.names = TRUE) # one file per session is saved 
 
 read_one_file <- function(f) {
