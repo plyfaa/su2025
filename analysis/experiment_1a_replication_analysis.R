@@ -6,20 +6,19 @@
 # =============================================================================
 
 # ----------------------------------------------------------------------------- #
-# STEP 0. Load  packages
+# LOAD PACKAGES
 # ----------------------------------------------------------------------------- #
 
-# install.packages(c("dplyr", "ggplot2", "lme4"))
-# install.packages("assertthat")
-install.packages("here")
+install.packages(c("dplyr", "ggplot2", "lme4", "here"))
 
 library(dplyr) # functions for picking rows and summarizing tables
 library(ggplot2) # functions for making plots
-library(lme4) # fits the statistical model that will be used 
-library(assertthat) 
+library(lme4) # fits the statistical model glmer() that will be used 
+library(here) # builds file paths beginning from the su2025 folder 
 
-
-# ------------- Read every trial file into one table ------------- #
+# ----------------------------------------------------------------------------- #
+# LOAD PACKAGES
+# ----------------------------------------------------------------------------- #
 
 data_folder <- "~/Desktop/su2025/data/raw" # location of my CSV files are
 files <- list.files(data_folder, pattern = "_trials.csv", full.names = TRUE) # one file per session is saved 
