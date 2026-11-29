@@ -41,10 +41,15 @@ trials <- select(trials, subject_id, batch, trial_number,
 write.csv(trials, here("data", "su2025_exp1a_trials-anon.csv"), row.names = FALSE)
 
 # ----------------------------------------------------------------------------- #
-# READ THE ANONYMIZED DATA 
+# READ ANONYMIZED DATA 
 # ----------------------------------------------------------------------------- #
 
-# ------------- Keep only the participants who passed the catch trials ------------- #
+trials <- read.csv(here("data","su2025_exp1a_trials-anon.csv") )
+
+# ----------------------------------------------------------------------------- #
+# Keep only the participants who passed the catch trials
+# ----------------------------------------------------------------------------- #
+# Catch trials are there to catch to determine whether the participant was paying attention 
 
 passed <- trials %>%
   filter(trial_kind == "catch") %>% # catch trials only
