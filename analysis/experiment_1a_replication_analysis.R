@@ -2,7 +2,6 @@
 # =============================================================================
 # Su, Qiu & Ding (2025), Experiment 1a: replication analysis 
 
-# Date modified: Tuesday, November 17, 2026 
 # Written by Plyfaa Suwanamalik-Murphy & assisted with Claude Opus 5.5 
 # =============================================================================
 
@@ -12,11 +11,12 @@
 
 # install.packages(c("dplyr", "ggplot2", "lme4"))
 # install.packages("assertthat")
+install.packages("here")
 
 library(dplyr) # functions for picking rows and summarizing tables
 library(ggplot2) # functions for making plots
 library(lme4) # fits the statistical model that will be used 
-library(assertthat)
+library(assertthat) 
 
 
 # ------------- Read every trial file into one table ------------- #
