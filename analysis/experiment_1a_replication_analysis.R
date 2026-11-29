@@ -31,7 +31,8 @@ read_one_file <- function(f) {
   d
 }
 
-trials <- bind_rows(lapply(files, read_one_file)) # read every file and combine them all into one table
+# Read every one of the participants' files and then combine into one table 
+trials <- bind_rows(lapply(files, read_one_file)) 
 
 # Keep only the columns the analysis needs (sona id removed)
 trials <- select(trials, subject_id, batch, trial_number, 
@@ -47,7 +48,7 @@ write.csv(trials, here("data", "su2025_exp1a_trials-anon.csv"), row.names = FALS
 trials <- read.csv(here("data","su2025_exp1a_trials-anon.csv") )
 
 # ----------------------------------------------------------------------------- #
-# Keep only the participants who passed the catch trials
+# ONLY PARTICIPANTS WHO PASSED THE CATCH TRIALS
 # ----------------------------------------------------------------------------- #
 # Catch trials are there to catch to determine whether the participant was paying attention 
 
@@ -57,7 +58,9 @@ passed <- trials %>%
   summarise(n_right = sum(accuracy == 1, na.rm = TRUE)) %>% # count correct catch answers
   filter(n_right == 6) # keep only perfect scores
 
-# ------------- Keep only the trials the analysis uses ------------- # 
+# ----------------------------------------------------------------------------- #
+# ONLY TRIALS RELEVANT TO ANALYSIS
+# ----------------------------------------------------------------------------- #
 
 main <- trials %>%
   filter(subject_id %in% passed$subject_id, # people who passed
@@ -74,6 +77,8 @@ main %>% group_by(batch) %>% summarise(people = n_distinct(subject_id), trials =
 rt <- summarise(group_by(main, batch), mean_rt = mean(rt_ms) / 1000) # mean RT in seconds
 
 # -----------------------------------------------------------------
+
+
 
 # Aspect of data #1. Attempt 1. Lab 7
 # Mean reaction time in batch 1 and 2 
