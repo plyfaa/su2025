@@ -33,6 +33,14 @@ read_one_file <- function(f) {
 
 trials <- bind_rows(lapply(files, read_one_file)) # read every file and combine them all into one table
 
+# Keep only the columns the analysis needs (sona id removed)
+trials <- select(trials, subject_id, batch, trial_number, 
+                 trial_kind, stim_id, congruency, analyzed_stimulus, timed_out, accuracy, rt_ms)
+
+# Save anonymous version 
+write.csv(trials, here("data", "su2025_exp1a_trials-anon.csv"), row.names = FALSE)
+
+
 # ------------- Keep only the participants who passed the catch trials ------------- #
 
 passed <- trials %>%
