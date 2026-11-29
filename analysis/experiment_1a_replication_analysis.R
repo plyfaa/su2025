@@ -26,12 +26,10 @@ data_folder <- here("data", "raw")
 files <- list.files(data_folder, pattern = "_trials.csv", full.names = TRUE) # one file per session is saved 
 
 read_one_file <- function(f) {
-  d <- read.csv(f) # load the file
-  d$batch <- ifelse("pause_before_ms" %in% names(d), "second", "first")  # only the new task (break screen after 2.5 s is missed) has this column
-  d$sona_id <- as.character(d$sona_id) # IDs as text so they can all be combined! 
-  d[, c("subject_id", "sona_id", "batch", "sample", "trial_number", "trial_kind", "stim_id", 
-        "congruency", "analyzed_stimulus", "timed_out", "accuracy", "rt_ms")]
-  }
+  d <- read.csv(f, colClasses = "character") 
+  d$batch <- ifelse("pause_before_ms" %in% names(d), "second", "first") 
+  d
+}
 
 trials <- bind_rows(lapply(files, read_one_file)) # read every file and combine them all into one table
 
