@@ -30,20 +30,20 @@
 install.packages(c("dplyr", "ggplot2", "lme4", "here"))
 
 # library() turns an installed package on for this R session.
-# dplyr: filter(), group_by(), summarise(), select(), the pipe %>%.
+# dplyr -> filter(), group_by(), summarise(), select(), the pipe %>%.
 library(dplyr) # This contains functions for picking rows and summarizing tables
 
-# ggplot2: every plot below. Reference pages: https://ggplot2.tidyverse.org/reference/
+# ggplot2 -> for every plot below. Reference pages: https://ggplot2.tidyverse.org/reference/
 library(ggplot2) # Functions for making plots
 
-# lme4: glmer() fits a logistic regression with a random intercept for each 
+# lme4 -> glmer() fits a logistic regression with a random intercept for each 
 # participant. 
 # Bates, D., Maechler, M., Bolker, B., & Walker, S. (2015). Fitting linear
 # mixed-effects models using lme4. Journal of Statistical Software, 67(1).
 # https://doi.org/10.18637/jss.v067.i01
 library(lme4) # fits the statistical model glmer() that will be used for the analysis
 
-# here: here("data", "raw") builds the path .../su2025/data/raw for any computer.
+# here -> here("data", "raw") builds the path .../su2025/data/raw for any computer.
 # It finds the su2025 folder by looking for su2025.Rproj, so no setwd() is needed.
 # https://here.r-lib.org/
 library(here) # builds file paths beginning from the su2025 folder 
@@ -61,9 +61,13 @@ here()  # prints the folder R currently is working from (should ideally in in /s
 
 # data/raw/ holds the raw DataPipe files! They include SONA IDs. git ignores
 # this folder (see .gitignore). They never go on GitHub, in permanent record. 
-
 data_folder <- here("data", "raw")
-files <- list.files(data_folder, pattern = "_trials.csv", full.names = TRUE) # one file per session is saved 
+
+# pattern = "_trials.csv" keeps only the trials files 
+# full.names = TRUE gives the whole path, not just the file name, so read.csv() can find it.
+# Note: pattern is a regular expression. A re-sent attempt or upload is saved as
+# "..._trials_retry1.csv" and would NOT match. This didn't happen for any of my trials.
+files <- list.files(data_folder, pattern = "_trials.csv", full.names = TRUE) # One file per session is saved 
 
 read_one_file <- function(f) {
   d <- read.csv(f, colClasses = "character") 
