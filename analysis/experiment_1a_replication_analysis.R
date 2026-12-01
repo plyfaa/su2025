@@ -3,8 +3,17 @@
 
 # Su, Z., Qiu, Y., & Ding, X. (2025). Experiment 1a: replication analysis 
 # Unifying scene-object congruency and incongruency benefits in object perception. 
-# Journal of Experimental Psychology: General, 154(6), 1740-1759. https://doi.org/10.1037/xge0001761
+# Journal of Experimental Psychology: General, 154(6), 1740-1759. 
+# https://doi.org/10.1037/xge0001761
 # Their analysis is described on p. 1745, results on pp. 1745-1746.
+
+# HOW TO RUN IT
+# Open su2025.Rproj (or the su2025 folder in VS Code), open this file, and run
+# it top to bottom (Cmd+Shift+S runs the whole file, Cmd+Enter runs one line).
+
+# SOURCES IN THE COMMENTS
+# Experimentology (Frank et al., 2025, https://experimentology.io)
+# Additionally, I cite public pages that use the same functions in the same order 
 
 # Written by Plyfaa Suwanamalik-Murphy & assisted with Claude Opus 5.5 
 
@@ -43,6 +52,15 @@ here()  # prints the folder R currently is working from (should ideally in in /s
 # ----------------------------------------------------------------------------- #
 # READ THE DATA 
 # ----------------------------------------------------------------------------- #
+
+# Same structure as Schork, "Import & Merge Multiple CSV Files in R" (Statistics
+# Globe, Example 1). https://statisticsglobe.com/merge-csv-files-in-r
+
+#list.files() with pattern and full.names = TRUE, then lapply() to read each file, 
+# then use bind_rows() to stack all the files into one table.
+
+# data/raw/ holds the raw DataPipe files! They include SONA IDs. git ignores
+# this folder (see .gitignore). They never go on GitHub, in permanent record. 
 
 data_folder <- here("data", "raw")
 files <- list.files(data_folder, pattern = "_trials.csv", full.names = TRUE) # one file per session is saved 
