@@ -24,20 +24,48 @@ I initially planned to replicate both experiments. Due to capacity, I decided to
 
 ### A description of the stimuli and procedures that will be required to conduct this experiment, and what the challenges will be (1-2 paragraphs).
 
-The planned stimuli are photos of naturalistic real-world scenes taken from the SCEGRAM database (Öhlschläger & Võ, 2017), the Berlin Object in Scene database (Mohr et al., 2016), and the Internet. Congruency for the similarities between object-scene pairs will be determined with ConceptNet Numberbatch. An email to the author, Dr. Xiaowei Ding requesting access to their stimulus set has been sent (10/21/2026). 
+**Stimuli and procedure.** The original stimulus files, which the authors shared after I emailed Dr. Xiaowei Ding (10/21/2026), were used in my replication project. Their dataset contains 90 photographs of real-world scenes (49 from the SCEGRAM database, Öhlschläger & Võ, 2017; 11 from the Berlin Object in Scene database, Mohr et al., 2016; 30 from the Internet).
 
-The planned procedure for the session: 
-Consent, instructions, 96 trials in random order (90 experimental, 6 catch), debrief, then SONA credit. 
+Each scene has one target object and a lure, which is a different exemplar from the same category (e.g., two different ovens; p. 1743). The dataset also includes the six catch-trial scenes and their answer screens. 
 
-What a trial will look like: 
-Screen              Duration                            Participant
-Fixation cross	    800–1,000 ms, random each trial	    Looks at the center
-Scene	            2,500 ms	                        Views freely
-Fixation cross	    500 ms	                            Waits
-Two objectse	    Until response key                  F for the left object, J for the right object 
+For congruency, I used the authors' published scores, which are cosine similarities from the Chinese ConceptNet Numberbatch. I did not recompute them in English. 
 
-Challenge: 
-The original study used the Chinese version of Numberbatch, and the stimuli were screened for familiarity with Chinese participants. English scores will likely shift some congruency values, and some objects may be less familiar or more familiar to UCSD students.
+Following the original experiment, all 90 scenes are shown. However, only the 76 scenes that passed the authors' control experiment are analyzed (p. 1745). 
+
+One scene (scene 46, a cutting board in a kitchen) was used as a visual example within the participant instructions. This scene was removed from the main task. In total, this left 95 trials per participant (89 main trials, 6 catch trials). 
+
+The replicated paradigm (built in jsPsych) ran online, was hosted on GitHub Pages, and was shared through UC San Diego's SONA system. Data was saved through DataPipe. 
+
+Each study session with a participant consisted of a device and browser check (laptop or desktop only), full screen check, consent, instructions with a practice trial and a study task comprehension check (repeated until answered correctly), the 95 trials, a debrief, and SONA credit. 
+
+The authors did not not report trial order or target side. As a result, I made the choice to have trials appear in a new random order for each participant. The target is on the left in half of them, and one catch trial falls at a random point in each sixth of the task. 
+
+In a catch trial, a scene is followed by two scene names (e.g., kitchen or bathroom), and participants pick the scene they just saw. The paper does not give a pass criterion, so I preregistered that participants must answer all six correctly. 
+
+Each trial follows the original timing:
+
+| Screen | Duration | Participant |
+|---|---|---|
+| Fixation cross | 800–1,000 ms (random, uniform) | Looks at the center |
+| Scene | 2,500 ms | Views freely |
+| Fixation cross | 500 ms | Waits |
+| Two objects (target and lure) | Up to 2,500 ms | Presses F for the left object, J for the right object |
+
+There is no feedback given to the participants during the paradigm. The fixation duration is set according to the text (p. 1745) rather than the Figure 2B caption, which says 500–800 ms. The 2,500 ms response limit comes from Figure 2B ("Max. 2,500 ms"). 
+
+**Disclosure.** Two changes were added that are not in the original paradigm. 
+
+(1) From November 17, 2026 onward (the second batch), a trial with no button press from the participant was followed with a break screen ("Please respond within 2.5 seconds!", a reminder of the instructions, and a message to take a break as long as needed). The task continued after the participant presses the space bar. 
+
+(2) If participants press the response keys before the objects appear or answer faster than 200 ms (on 3 of the last 5 trials) --> the task pauses with a message asking the participants to slow down. 
+
+**Challenges.**
+
+(1) The paper does not include the stimuli, the catch trials, or the per-item congruency values needed to recreate the task. 
+
+(2) The paper did not report the total number of trials, the trial order, the target side, the catch-trial pass criterion, participant practice. Additionally, their text and Figure 2B disagree about the first fixation.
+
+(3) Congruency was computed from Chinese word meanings. The stimuli were screened by Chinese participants for being easy to recognize and name (p. 1743). Some objects (e.g., a rice cooker, a closestool) may be less familiar or named differently by English-speaking UC San Diego students. The authors expect their results to extend "as long as congruency is computed on the basis of the language commonly used by the participants" (p. 1757). Keeping the Chinese scores makes the predictor identical to the original but leaves this as a limit on generality. 
 
 ## Methods
 
