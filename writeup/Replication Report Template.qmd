@@ -1,5 +1,5 @@
 ---
-title: 'Replication of Experiment 1a of "Unifying Scene-Object Congruency and Incongruency Benefits in Object Perception" by Su, Qiu, and Ding (2025, Journal of Experimental Psychology: General)'
+title: 'Replication of Experiment 1a: "Unifying Scene-Object Congruency and Incongruency Benefits in Object Perception" by Su, Z., Qiu, Y., & Ding, X. (2025, Journal of Experimental Psychology: General)'
 author: "Plyfaa Suwanamalik-Murphy"
 date: "`r format(Sys.time(), '%B %d, %Y')`"
 format:
@@ -14,9 +14,13 @@ format:
 
 The majority of existing studies investigating scene knowledge through visual attention have relied on stimuli that are highly congruent versus highly incongruent (e.g., kitchen scene: highly incongruent toilet paper roll versus highly congruent coffee cup). For these objects, both graded and categorical accounts predict that people will look at and process the plate and the toilet paper differently. However, these accounts have different predictions for moderately congruent objects (e.g., the book). 
 
-My research interests are in scene semantics and paradigms that capture naturalistic scenarios. 
+Su et al., 2025's experiment 1a tests whether memory for objects follow a U-shape across the continuous semantic spectrum. Their paradigm is highly related to my research interests in scene semantics and stimuli that capture naturalistic, real-life scenarios. 
 
-Su et al., 2025's experiment 1a effectively tests the paragraph above and relates to my research interests. Here, they tested whether memory for objects follow a U-shape across the continuous semantic spectrum. 
+#### Disclosure regarding initial replication: Experiment 1a versus Experiment 1b
+
+Experiments 1a and 1b use the same stimuli and the same exemplar identification task. Participants view a scene for 2,500 ms, then choose which of two objects appeared in the scene (p. 1746). The difference between the two experiments is how scene-object congruency is measured. In Experiment 1a, congruency is computed from stimulus labels. Whereas, in Experiment 1b, after the identification task, participants filled out a questionnaire naming every scene and object in the stimulus set (e.g., scene: bathroom, object: umbrella). The authors then recomputed congruency for each trial from each participant's own names, which they call "participant-naming-derived congruency" (pp. 1746–1747).
+
+I initially planned to replicate both experiments. Due to capacity, I decided to replicate only Experiment 1a. 
 
 ### A description of the stimuli and procedures that will be required to conduct this experiment, and what the challenges will be (1-2 paragraphs).
 
@@ -34,12 +38,6 @@ Two objectse	    Until response key                  F for the left object, J fo
 
 Challenge: 
 The original study used the Chinese version of Numberbatch, and the stimuli were screened for familiarity with Chinese participants. English scores will likely shift some congruency values, and some objects may be less familiar or more familiar to UCSD students.
-
-**** Adressing Haoyu's feedback to describe the difference between 1a and 1b: 
-
-In 1a and 1b the participants go through the same identification task. The main difference with 1b is that participants have an additional session where they have to complete and fill out a form where they name all the scenes and objects that were from the stimuli (e.g., bathroom and umbrella).
-
-
 
 ## Methods
 
