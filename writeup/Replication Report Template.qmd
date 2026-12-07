@@ -1,5 +1,6 @@
 ---
-title: 'Replication of Experiment 1a: "Unifying Scene-Object Congruency and Incongruency Benefits in Object Perception" by Su, Z., Qiu, Y., & Ding, X. (2025, Journal of Experimental Psychology: General)'
+title: 'Replication of Experiment 1a'
+subtitle: '"Unifying Scene-Object Congruency and Incongruency Benefits in Object Perception" by Su, Z., Qiu, Y., & Ding, X. (2025, *Journal of Experimental Psychology: General*)'
 author: "Plyfaa Suwanamalik-Murphy"
 date: "`r format(Sys.time(), '%B %d, %Y')`"
 format:

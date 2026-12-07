@@ -2,6 +2,8 @@
 
 Online replication of Su, Qiu & Ding (2025), Experiment 1a, built in jsPsych and hosted on GitHub Pages.
 
+Final project for **PSYC 201B: Quantitative Methods in Psychology II** (UC San Diego, Fall 2026).
+
 For visually testing the paradigm: https://plyfaa.github.io/su2025/index.html?sona_id=INSTRUCTOR&sample=test
 
 Break screen after a missed trial are included as well (deviation from original)
