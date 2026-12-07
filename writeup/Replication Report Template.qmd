@@ -71,11 +71,13 @@ There is no feedback given to the participants during the paradigm. The fixation
 
 ### Power Analysis
 
-Original effect size, power analysis for samples to achieve 80%, 90%, 95% power to detect that effect size.  Considerations of feasibility for selecting planned sample size.
+*Original effect size, power analysis for samples to achieve 80%, 90%, 95% power to detect that effect size. Considerations of feasibility for selecting planned sample size.*
 
-For Experiment 1a they give only an "observed power" of 100% (p. 1743). I don't believe this means anything about the N a new study needs. 
+Original effect size: the quadratic component of congruency, β = 0.31, 95% CI [0.24, 0.37], OR = 1.36, 95% CI [1.27, 1.45] (p. 1745).
 
-In experiment 1b they write: "Based on the results of Experiment 1a, a minimum of 46 participants would be required to achieve 80% power" (p. 1746). They do not give 90% or 95%, and they do not say how 46 was computed.
+In Experiment 1b, the authors write: "Based on the results of Experiment 1a, a minimum of 46 participants would be required to achieve 80% power" (p. 1746). They do not give 90% or 95%. Additionally, they do not mention how 46 was computed.
+
+I planned for 100–120 participants, more than twice the 46 needed for 80% power. This was to allow for catch-trial exclusions and data loss in an online study.
 
 ### Planned Sample
 
