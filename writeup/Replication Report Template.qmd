@@ -9,6 +9,8 @@ format:
     embed-resources: true
 ---
 
+Written by Plyfaa Suwanamalik-Murphy & assisted with Claude Opus 5.5.
+
 ## Project Links
  
 - GitHub repository (task code, anonymized data, analysis script): [github.com/plyfaa/su2025](https://github.com/plyfaa/su2025)
