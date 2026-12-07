@@ -6,7 +6,8 @@ format:
   html:
     toc: true
     toc_depth: 3
---- 
+    embed-resources: true
+---
 
 ## Introduction
 
@@ -14,7 +15,9 @@ format:
 
 The majority of existing studies investigating scene knowledge through visual attention have relied on stimuli that are highly congruent versus highly incongruent (e.g., kitchen scene: highly incongruent toilet paper roll versus highly congruent coffee cup). For these objects, both graded and categorical accounts predict that people will look at and process the plate and the toilet paper differently. However, these accounts have different predictions for moderately congruent objects (e.g., the book). 
 
-Su et al., 2025's experiment 1a tests whether memory for objects follow a U-shape across the continuous semantic spectrum. Their paradigm is highly related to my research interests in scene semantics and stimuli that capture naturalistic, real-life scenarios. 
+Su et al., 2025’s experiment 1a tests whether object perception follows a U-shape across the continuous semantic spectrum. Their paradigm is highly related to my research interests in scene semantics and stimuli that capture naturalistic, real-life scenarios.
+
+The authors found a U-shaped relationship between scene-object congruency and accuracy. Their results showed that participants identified objects more accurately in highly congruent and highly incongruent scenes than in moderately congruent scenes. This U-shape is the quadratic component of congruency in their model (β = 0.31, 95% CI [0.24, 0.37], p < .001, OR = 1.36; p. 1745). This quadratic component is the result I am replicating.
 
 #### Disclosure regarding initial replication: Experiment 1a versus Experiment 1b
 
@@ -30,7 +33,7 @@ Each scene has one target object and a lure, which is a different exemplar from 
 
 For congruency, I used the authors' published scores, which are cosine similarities from the Chinese ConceptNet Numberbatch. I did not recompute them in English. 
 
-Following the original experiment, all 90 scenes are shown. However, only the 76 scenes that passed the authors' control experiment are analyzed (p. 1745). 
+The original experiment showed all 90 scenes, but only analyzed the 76 scenes that passed the authors' control experiment (p. 1745). My replication showed 89 of the 90 scenes (see scene 46 below) and analyzed the same 76 scenes.
 
 One scene (scene 46, a cutting board in a kitchen) was used as a visual example within the participant instructions. This scene was removed from the main task. In total, this left 95 trials per participant (89 main trials, 6 catch trials). 
 
@@ -38,7 +41,7 @@ The replicated paradigm (built in jsPsych) ran online, was hosted on GitHub Page
 
 Each study session with a participant consisted of a device and browser check (laptop or desktop only), full screen check, consent, instructions with a practice trial and a study task comprehension check (repeated until answered correctly), the 95 trials, a debrief, and SONA credit. 
 
-The authors did not not report trial order or target side. As a result, I made the choice to have trials appear in a new random order for each participant. The target is on the left in half of them, and one catch trial falls at a random point in each sixth of the task. 
+The authors did not report trial order or target side. As a result, I made the choice to have trials appear in a new random order for each participant. The target is on the left in half of them, and one catch trial falls at a random point in each sixth of the task. 
 
 In a catch trial, a scene is followed by two scene names (e.g., kitchen or bathroom), and participants pick the scene they just saw. The paper does not give a pass criterion, so I preregistered that participants must answer all six correctly. 
 
@@ -63,7 +66,7 @@ There is no feedback given to the participants during the paradigm. The fixation
 
 (1) The paper does not include the stimuli, the catch trials, or the per-item congruency values needed to recreate the task. 
 
-(2) The paper did not report the total number of trials, the trial order, the target side, the catch-trial pass criterion, participant practice. Additionally, their text and Figure 2B disagree about the first fixation.
+(2) The paper did not report the total number of trials, the trial order, the target side, the catch-trial pass criterion, or participant practice. Additionally, their text and Figure 2B disagree about the first fixation.
 
 (3) Congruency was computed from Chinese word meanings. The stimuli were screened by Chinese participants for being easy to recognize and name (p. 1743). Some objects (e.g., a rice cooker, a closestool) may be less familiar or named differently by English-speaking UC San Diego students. The authors expect their results to extend "as long as congruency is computed on the basis of the language commonly used by the participants" (p. 1757). Keeping the Chinese scores makes the predictor identical to the original but leaves this as a limit on generality. 
 
@@ -115,6 +118,8 @@ Followed precisely (p. 1745):
 3. "After another fixation cross (500 ms), two alternatives were presented on the screen. Participants performed a 2AFC task in which they selected the alternative that had appeared in the scene. Participants pressed 'F' for left and 'J' for right on the keyboard to indicate which side they believed the target object appeared on."
 4. "In addition, six catch trials were interspersed to assess participants' engagement. In these trials, a scene picture (e.g., bathroom) was presented, followed by a 2AFC question asking participants to identify the category of the scene they had just seen (e.g., kitchen or bathroom)."
 
+Exceptions: see Disclosure above.
+
 ### Analysis Plan
 
 Original authors' analysis: "We evaluated our hypotheses by comparing two models: one that included both linear and quadratic components derived from a second-order polynomial expansion of scene-object congruency (quadratic model) and another that included only a linear component (linear model)" (p. 1745).
@@ -124,6 +129,7 @@ Exclusions:
 1. Participants who did not answer all 6 catch trials correctly (the paper does not give a criterion; preregistered).
 2. The 14 scenes the original did not analyze (76 remain).
 3. Trials with no answer within 2,500 ms.
+4. Trials with reaction times more than 2 SD from the participant's own mean. The paper states "Trials with RTs greater or less than 2 SD were excluded" (p. 1745). However, the authors' don't mention whether this is per participant or across all participants. I applied it per participant.
 
 Preregistered replication criteria:
 
@@ -152,6 +158,9 @@ Preregistered replication criteria:
 
 - **Sample size:** 45 included participants, below the planned 100–120. 
 - **Break screen:** added from November 17, 2026 (second batch) onward.
+- **Congruency:** I originally planned to recompute congruency with the English version of ConceptNet Numberbatch. Instead, I used the authors' published scores (Chinese Numberbatch).
+- **Familiarity ratings and confounding variables:** I planned to collect new familiarity ratings and reuse the authors' image-based covariates (saliency, size, center proximity, complexity). These were not collected or run.
+- **Demographics:** I planned to collect age, gender, first language, and years speaking English. The task only asked for native language and years speaking English.
 
 ## Results
 
