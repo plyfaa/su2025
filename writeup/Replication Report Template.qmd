@@ -211,7 +211,7 @@ library(here) # builds file paths beginning from the su2025 folder
 
 # This lets anyone else run the analysis 
 # (without the data/raw/ folder locally)
-trials <- read.csv(here("data", "su2025_exp1a_trials-anon.csv"))
+trials <- read.csv(here("data", "su2025_exp1a_trials-anon.csv")) # one row per trial, 95 trials per participant
 
 #### Data exclusion / filtering
 
@@ -223,24 +223,24 @@ trials <- read.csv(here("data", "su2025_exp1a_trials-anon.csv"))
 # A catch trial with no answer has accuracy = NA. na.rm = TRUE skips it, so it does
 # not count as correct.
 
-passed <- trials %>%
+passed <- trials %>% # start from all trials
   filter(trial_kind == "catch") %>% # catch trials only
   group_by(subject_id) %>% # one row per person
   summarise(n_right = sum(accuracy == 1, na.rm = TRUE)) %>% # count correct catch answers
   filter(n_right == 6) # keep only perfect scores
 
-main <- trials %>%
+main <- trials %>% # start from all trials again
   filter(subject_id %in% passed$subject_id, # people who passed
          trial_kind == "main", # no catch trials 
          analyzed_stimulus == 1, # the 76 objects the paper analyzed
          timed_out == 0) %>% # answered within the set 2.5 seconds
   group_by(subject_id) %>% # each person separately
   filter(abs(rt_ms - mean(rt_ms)) <= 2 * sd(rt_ms)) %>% # drop RTs > 2 SD from their own mean
-  ungroup()
+  ungroup() # back to one table (no longer split by person)
 
 #### Prepare data for analysis - create columns etc.
 
-components <- poly(main$congruency, 2)
+components <- poly(main$congruency, 2) # linear and quadratic parts of congruency (second-order polynomial)
 main$lin <- as.numeric(scale(components[, 1])) # linear component
 main$quad <- as.numeric(scale(components[, 2])) # quadratic component
 ```
@@ -249,41 +249,447 @@ How many participants and main trials were left after each step:
 
 ```{r exclusion-table}
 # Each step applies one more filter than the step before and counts what is left.
-completed <- filter(trials, trial_kind == "main")
+completed <- filter(trials, trial_kind == "main") # main trials of everyone who did the task
 kept <- filter(completed, subject_id %in% passed$subject_id) # passed catch trials
 items <- filter(kept, analyzed_stimulus == 1) # 76 analyzed objects
 answered <- filter(items, timed_out == 0) # answered within 2.5 s
 
-exclusions <- data.frame(
-  Step = c("Completed the task",
-           "1. Answered all 6 catch trials correctly",
-           "2. Trials on the 76 analyzed scenes",
-           "3. Answered within 2,500 ms",
-           "4. RT within 2 SD of the person's own mean"),
-  Participants = c(n_distinct(completed$subject_id), n_distinct(kept$subject_id),
-                   n_distinct(items$subject_id), n_distinct(answered$subject_id),
-                   n_distinct(main$subject_id)),
-  Trials = c(nrow(completed), nrow(kept), nrow(items), nrow(answered), nrow(main)))
+exclusions <- data.frame( # one row per step
+  Step = c("Completed the task", # names of the steps
+           "1. Answered all 6 catch trials correctly", # exclusion 1
+           "2. Trials on the 76 analyzed scenes", # exclusion 2
+           "3. Answered within 2,500 ms", # exclusion 3
+           "4. RT within 2 SD of the person's own mean"), # exclusion 4
+  Participants = c(n_distinct(completed$subject_id), n_distinct(kept$subject_id), # people left: completed, then after exclusion 1
+                   n_distinct(items$subject_id), n_distinct(answered$subject_id), # after exclusions 2 and 3
+                   n_distinct(main$subject_id)), # after exclusion 4 (main = the data in the model)
+  Trials = c(nrow(completed), nrow(kept), nrow(items), nrow(answered), nrow(main))) # trials left after each step
 
-knitr::kable(exclusions, format.args = list(big.mark = ","))
+knitr::kable(exclusions, format.args = list(big.mark = ",")) # print as a table, with commas in big numbers
 ```
 
 ### Confirmatory analysis
 
-The analyses as specified in the analysis plan.  
+The analyses as specified in the Analysis Plan. 
 
-*Side-by-side graph with original graph is ideal here*
+#### Descriptives
+
+Accuracy and reaction time for each of the 45 participants, averaged over their trials in the model:
+
+```{r descriptives}
+# One row per person: their accuracy and mean RT on the trials that went into the model
+per_person <- main %>% # trials that went into the model
+  group_by(subject_id) %>% # one row per person
+  summarise(accuracy = mean(accuracy) * 100, # percent correct
+            rt = mean(rt_ms)) # mean RT in ms
+
+descriptives <- data.frame( # one row per measure
+  Measure = c("Accuracy (% correct)", "Reaction time (ms)"), # accuracy and RT
+  M = c(mean(per_person$accuracy), mean(per_person$rt)), # mean across people
+  SD = c(sd(per_person$accuracy), sd(per_person$rt)), # standard deviation across people
+  Min = c(min(per_person$accuracy), min(per_person$rt)), # lowest person
+  Max = c(max(per_person$accuracy), max(per_person$rt))) # highest person
+
+knitr::kable(descriptives, digits = 1) # print as a table, 1 decimal
+```
+
+#### Model comparison
+
+```{r models}
+# Our main test! A linear model versus a quadratic model.
+# The outcome (accuracy) is 1 or 0. I will use LOGISTIC regression.
+# This predicts the chance of a 1 (which is a correct answer), on the log-odds scale.
+
+# The paper (p. 1745) compared a model with the linear and quadratic components of
+# congruency (quadratic model) to a model with only the linear component (linear
+# model), using AIC, BIC and a chi-square test. It kept a random intercept per
+# participant after comparing three random-effects setups; I use that directly.
+# lin and quad are the components made in Data preparation.
+
+# The linear and quadratic model. family = binomial makes it logistic regression.
+# (1 | subject_id) is a random intercept. Each person gets their own baseline accuracy.
+linear_model <- glmer(accuracy ~ lin + (1 | subject_id), # accuracy predicted by the linear component only
+                      data = main, family = binomial) # straight line only
+quadratic_model <- glmer(accuracy ~ lin + quad + (1 | subject_id), # accuracy predicted by the linear and quadratic components
+                         data = main, family = binomial) # straight line + U
+
+# Does the quadratic model fit better?
+# anova() runs a likelihood ratio test (the chi-square test)
+comparison <- anova(linear_model, quadratic_model) # chi-square, AIC and BIC for both models
+
+# The paper reports ΔAIC and ΔBIC (linear minus quadratic, above 0 = quadratic fits better)
+delta_AIC <- comparison$AIC[1] - comparison$AIC[2] # ΔAIC
+delta_BIC <- comparison$BIC[1] - comparison$BIC[2] # ΔBIC
+```
+
+Does the quadratic model fit better than the linear model?
+
+```{r comparison-table}
+# Helpers so the numbers print like the paper (2 decimals, p < .001)
+fmt_p <- function(p) ifelse(p < .001, "< .001", sub("^0", "", sprintf("%.3f", p))) # p as ".485" or "< .001"
+fmt_ci <- function(x, lo, hi) sprintf("%.2f [%.2f, %.2f]", x, lo, hi) # "β [lower, upper]" with 2 decimals
+
+model_fit <- data.frame( # replication row and original row
+  Study = c("Replication", "Original (p. 1745)"), # which study
+  "Chi-square (df = 1)" = c(sprintf("%.2f", comparison$Chisq[2]), "90.86"), # chi-square from the likelihood ratio test
+  p = c(fmt_p(comparison$`Pr(>Chisq)`[2]), "< .001"), # p of the chi-square test
+  "ΔAIC" = c(sprintf("%.2f", delta_AIC), "88.86"), # above 0 = quadratic fits better
+  "ΔBIC" = c(sprintf("%.2f", delta_BIC), "82.30"), # above 0 = quadratic fits better
+  check.names = FALSE) # keep the column names as written (spaces, Δ)
+
+knitr::kable(model_fit) # print as a table
+```
+
+#### Linear and quadratic components
+
+The quadratic component is the result I am replicating. A positive quadratic β means a U-shape.
+
+```{r components-table}
+# β, 95% Wald CI (β ± 1.96 × SE), and odds ratio (exp(β)).
+estimates <- fixef(quadratic_model) # β for the intercept, lin and quad
+se <- sqrt(diag(vcov(quadratic_model))) # standard error of each β
+lower <- estimates - 1.96 * se # lower end of the 95% CI
+upper <- estimates + 1.96 * se # upper end of the 95% CI
+
+# Full model output -> estimates, standard errors, z values, p values
+model_summary <- summary(quadratic_model) # full model output
+p_values <- model_summary$coefficients[, "Pr(>|z|)"] # p value of each β
+
+# Replication and original side by side, for each component
+components_table <- data.frame( # one row per component and study
+  Component = c("Linear", "Linear", "Quadratic", "Quadratic"), # linear or quadratic
+  Study = c("Replication", "Original", "Replication", "Original"), # replication or original
+  "β [95% CI]" = c(fmt_ci(estimates["lin"], lower["lin"], upper["lin"]), "-0.009 [-0.08, 0.06]", # linear: mine, then the paper's
+                   fmt_ci(estimates["quad"], lower["quad"], upper["quad"]), "0.31 [0.24, 0.37]"), # quadratic: mine, then the paper's
+  p = c(fmt_p(p_values["lin"]), ".79", fmt_p(p_values["quad"]), "< .001"), # p for each row (paper: .79 and < .001)
+  "Odds ratio [95% CI]" = c(fmt_ci(exp(estimates["lin"]), exp(lower["lin"]), exp(upper["lin"])), "0.99 [0.93, 1.06]", # odds ratio = exp(β); linear: mine, then the paper's
+                            fmt_ci(exp(estimates["quad"]), exp(lower["quad"]), exp(upper["quad"])), "1.36 [1.27, 1.45]"), # quadratic: mine, then the paper's
+  check.names = FALSE) # keep the column names as written (β, spaces)
+
+knitr::kable(components_table) # print as a table
+```
+
+#### Preregistered replication criteria
+
+```{r criteria}
+# The three preregistered replication criteria
+replicated <- estimates["quad"] > 0 & # the U shape is present
+  p_values["quad"] < .05 & # quadratic β has p < .05
+  comparison$`Pr(>Chisq)`[2] < .05 # quadratic model fits better
+
+p_text <- function(p) ifelse(p < .001, "p < .001", paste0("p = ", fmt_p(p))) # p written out, e.g. "p < .001" or "p = .485"
+
+criteria <- data.frame( # one row per criterion
+  Criterion = c("1. The quadratic β is positive (a U-shape)", # criterion 1
+                "2. The quadratic β has p < .05", # criterion 2
+                "3. The quadratic model fits better than the linear model (chi-square p < .05)"), # criterion 3
+  Result = c(sprintf("β = %.2f", estimates["quad"]), # result for criterion 1
+             p_text(p_values["quad"]), # result for criterion 2
+             sprintf("χ²(1) = %.2f, %s", comparison$Chisq[2], p_text(comparison$`Pr(>Chisq)`[2]))), # result for criterion 3
+  Met = ifelse(c(estimates["quad"] > 0, # criterion 1 met?
+                 p_values["quad"] < .05, # criterion 2 met?
+                 comparison$`Pr(>Chisq)`[2] < .05), "Yes", "No")) # criterion 3 met? TRUE -> "Yes", FALSE -> "No"
+
+knitr::kable(criteria) # print as a table
+```
+
+In the quadratic model, the quadratic component of congruency predicted accuracy (β = `r sprintf("%.2f", estimates["quad"])`, 95% CI [`r sprintf("%.2f", lower["quad"])`, `r sprintf("%.2f", upper["quad"])`], `r p_text(p_values["quad"])`, OR = `r sprintf("%.2f", exp(estimates["quad"]))`), whereas the linear component did not (β = `r sprintf("%.2f", estimates["lin"])`, `r p_text(p_values["lin"])`). The quadratic model fit better than the linear model (χ²(1) = `r sprintf("%.2f", comparison$Chisq[2])`, `r p_text(comparison$"Pr(>Chisq)"[2])`). `r if (replicated) "All three preregistered criteria were met." else "Not all three preregistered criteria were met."`
+
+#### Figure
+
+The original's Figure 2E (left) and my replication (right), both on the same 0–100% scale.
+
+::: {layout-ncol=2}
+![**Original.** Reprinted from Su, Qiu, & Ding (2025), Figure 2E (p. 1744). Blue line: the predicted second-order polynomial, with a 95% credible interval. Dots: individual trials, correct (1) or incorrect (0).](images/su2025_fig2E.png)
+
+```{r figure}
+#| fig-cap: "**Replication.** Gray dots: each of the 76 analyzed objects, averaged across participants. Blue line: the quadratic model's predicted accuracy for a typical participant, with a 95% confidence band. Dashed line: chance (50%)."
+#| fig-width: 5
+#| fig-height: 5.4
+
+# 1. Accuracy by congruency. Each dot is one of the 76 objects, averaged across
+# everyone who saw it
+# The original's version of this plot is Figure 2E in the paper (p. 1744).
+per_object <- main %>% # trials that went into the model
+  group_by(stim_id, congruency) %>% # one group per object (keeps its congruency)
+  summarise(accuracy = mean(accuracy), .groups = "drop") # one dot per object
+
+# The line is the quadratic model's prediction for a typical participant
+# (random intercept = 0), across the range of congruency in the data.
+grid <- data.frame(congruency = seq(min(main$congruency), max(main$congruency), length.out = 200)) # 200 congruency values from lowest to highest
+new_components <- predict(components, grid$congruency) # same polynomial as Data preparation
+grid$lin <- (new_components[, 1] - mean(components[, 1])) / sd(components[, 1]) # same standardizing as scale()
+grid$quad <- (new_components[, 2] - mean(components[, 2])) / sd(components[, 2]) # same standardizing as scale()
+
+# Prediction and 95% CI on the log-odds scale, then plogis() turns them into proportions
+X <- model.matrix(~ lin + quad, grid) # columns for the intercept, lin and quad
+log_odds <- as.vector(X %*% fixef(quadratic_model)) # predicted log-odds (fixed effects only)
+se_log_odds <- sqrt(rowSums((X %*% as.matrix(vcov(quadratic_model))) * X)) # standard error of each prediction
+grid$fit <- plogis(log_odds) # predicted accuracy (proportion)
+grid$lower <- plogis(log_odds - 1.96 * se_log_odds) # lower end of the 95% CI
+grid$upper <- plogis(log_odds + 1.96 * se_log_odds) # upper end of the 95% CI
+
+ggplot() + # empty plot; each layer adds its own data
+  geom_hline(yintercept = 0.5, linetype = "dashed", color = "#52514e", linewidth = 0.4) + # chance
+  geom_point(data = per_object, aes(x = congruency, y = accuracy), # dots: object accuracy by congruency
+             color = "#52514e", alpha = 0.6, size = 2) + # one dot per object
+  geom_ribbon(data = grid, aes(x = congruency, ymin = lower, ymax = upper), # band between lower and upper
+              fill = "#2a78d6", alpha = 0.2) + # 95% CI
+  geom_line(data = grid, aes(x = congruency, y = fit), # line: predicted accuracy
+            color = "#2a78d6", linewidth = 1) + # model prediction (U-shaped curve)
+  annotate("text", x = max(grid$congruency), y = 0.5, label = "chance", # label for the dashed line
+           hjust = 1, vjust = -0.5, size = 3.2, color = "#52514e") + # placed at the right end, just above the line
+  scale_y_continuous(limits = c(0, 1), labels = scales::percent) + # y axis from 0% to 100% (same range as the original), shown as percents
+  labs(x = "Scene-object congruency", y = "Accuracy (% correct)") + # axis titles
+  theme_classic(base_size = 12) # plain white background, 12 pt text
+```
+:::
 
 ### Exploratory analyses
 
-N/A
+These analyses were not preregistered.
+
+#### Batch comparison
+
+I compared the two batches on how often participants did not answer within 2,500 ms and on reaction time. The no-answer comparison uses all participants who completed the task. The reaction time comparison uses the participants in the model.
+
+```{r batch-summary}
+# The break screen after a missed trial was added from November 17, 2026 (the second batch).
+# Each participant's batch is saved in the batch column ("first" or "second").
+
+# Trials with no answer by batch. Uses trials (everyone, all 95 trials), because
+# main already has the missed trials removed. timed_out is 1 or 0, so its mean x 100
+# is the percent of trials with no answer. Expect about 6.1% and 1.9%.
+no_answer <- trials %>% # all 72 people, all 95 trials
+  group_by(subject_id, batch) %>% # one row per person
+  summarise(pct = mean(timed_out) * 100, .groups = "drop") # percent of their trials with no answer
+
+# Mean reaction time for first and second batch
+# Each person's mean first (for the dots and the Wilcoxon test), then the mean across people.
+# (My script averages over all trials instead, which gives 0.95 s, not 0.94 s, for the second batch.)
+rt_person <- main %>% # trials that went into the model
+  group_by(subject_id, batch) %>% # one row per person
+  summarise(rt = mean(rt_ms) / 1000, .groups = "drop") # mean RT in seconds
+
+batch_table <- no_answer %>% # one row per person (everyone)
+  group_by(batch) %>% # one row per batch
+  summarise(completed = n(), # people who completed the task
+            no_answer_pct = mean(pct)) %>% # mean percent of trials with no answer
+  left_join(rt_person %>% # people in the model
+              group_by(batch) %>% # one row per batch
+              summarise(in_model = n(), # people who passed the catch trials
+                        rt = mean(rt)), # mean RT in seconds, across people
+            by = "batch") %>% # match the rows by batch
+  left_join(count(main, batch, name = "trials"), by = "batch") %>% # trials in the model, per batch
+  mutate(dates = ifelse(batch == "first", "Nov 13–16, 2026", "From Nov 17, 2026"), # when each batch ran
+         batch = ifelse(batch == "first", "First", "Second")) %>% # capitalized batch names
+  select(batch, dates, completed, no_answer_pct, in_model, trials, rt) # column order for the table
+
+knitr::kable(batch_table, digits = 2, format.args = list(big.mark = ","), # print as a table, 2 decimals
+             col.names = c("Batch", "Dates", "Completed the task (people)", "Trials with no answer (%)", # column names
+                           "In the model (people)", "In the model (trials)", "Mean RT in the model (s)")) # column names (continued)
+
+# Do the batches differ? One value per person. The percent of trials with no answer is
+# skewed (most people missed 0 to 2 trials, a few missed many), so I use a Wilcoxon rank-sum test instead of a t-test.
+# exact = FALSE for the no-answer test because some people have the same percent (ties).
+no_answer_test <- wilcox.test(pct ~ batch, data = no_answer, exact = FALSE) # trials with no answer
+rt_test <- wilcox.test(rt ~ batch, data = rt_person) # mean RT (no ties, so R runs the exact test)
+```
+
+In both plots, bars show the mean across people, error bars show ±1 SE, and dots show one person each.
+
+```{r batch-figure}
+#| fig-subcap:
+#|   - "Mean reaction time (people in the model)"
+#|   - "Trials with no answer (everyone who completed the task)"
+#| layout-ncol: 2
+#| fig-width: 4
+#| fig-height: 4
+
+batch_colors <- c(first = "#2a78d6", second = "#eb6834") # one color per batch
+
+# 2. Mean reaction time by batch, in seconds (rt_ms / 1000)
+ggplot(data = rt_person, # one row per person in the model
+       mapping = aes(x = batch, y = rt, fill = batch, color = batch)) + # batch on x, RT on y
+  stat_summary(fun = "mean", geom = "bar", width = 0.5, alpha = 0.35, color = NA) + # bar = mean across people
+  stat_summary(fun.data = "mean_se", geom = "errorbar", width = 0.15, color = "#52514e") + # error bar = ±1 SE
+  geom_point(position = position_jitter(width = 0.08, height = 0, seed = 1), size = 1.8, alpha = 0.8) + # one dot per person
+  scale_fill_manual(values = batch_colors) + # batch colors (bars)
+  scale_color_manual(values = batch_colors) + # batch colors (dots)
+  scale_x_discrete(labels = paste0(c("First", "Second"), " (", table(rt_person$batch), " people)")) + # batch names with people per batch
+  labs(x = "Batch", y = "Mean reaction time (in seconds)") + # axis titles
+  theme_classic() + # plain white background
+  theme(legend.position = "none") # no legend; the x axis names the batches
+
+# 3. Trials with no answer by batch
+ggplot(data = no_answer, # one row per person (everyone)
+       mapping = aes(x = batch, y = pct, fill = batch, color = batch)) + # batch on x, percent on y
+  stat_summary(fun = "mean", geom = "bar", width = 0.5, alpha = 0.35, color = NA) + # bar = mean across people
+  stat_summary(fun.data = "mean_se", geom = "errorbar", width = 0.15, color = "#52514e") + # error bar = ±1 SE
+  geom_point(position = position_jitter(width = 0.08, height = 0, seed = 1), size = 1.8, alpha = 0.8) + # one dot per person
+  scale_fill_manual(values = batch_colors) + # batch colors (bars)
+  scale_color_manual(values = batch_colors) + # batch colors (dots)
+  scale_x_discrete(labels = paste0(c("First", "Second"), " (", table(no_answer$batch), " people)")) + # batch names with people per batch
+  labs(x = "Batch", y = "Trials with no answer (%)") + # axis titles
+  theme_classic() + # plain white background
+  theme(legend.position = "none") # no legend; the x axis names the batches
+```
+
+The second batch had a lower percentage of trials with no answer (`r sprintf("%.1f", batch_table$no_answer_pct[2])`% vs. `r sprintf("%.1f", batch_table$no_answer_pct[1])`%; Wilcoxon rank-sum test, `r p_text(no_answer_test$p.value)`). Its reaction times were a little faster, but this difference was not significant (`r sprintf("%.2f", batch_table$rt[2])` s vs. `r sprintf("%.2f", batch_table$rt[1])` s; `r p_text(rt_test$p.value)`). However, the batches were not randomly assigned. They ran on different dates, and the first batch was small (`r batch_table$completed[1]` people, `r batch_table$in_model[1]` in the model). So I cannot say the break screen caused the drop in trials with no answer. Additionally, most of the first batch's no-answer trials came from a few people (one person missed `r sprintf("%.0f", max(no_answer$pct))`% of their trials).
+
+#### Less strict catch-trial rules
+
+```{r catch-scores}
+# Catch-trial scores for everyone who completed the task
+catch_scores <- trials %>% # all trials
+  filter(trial_kind == "catch") %>% # catch trials only
+  group_by(subject_id) %>% # one row per person
+  summarise(n_right = sum(accuracy == 1, na.rm = TRUE), # count correct catch answers
+            n_wrong = sum(accuracy == 0, na.rm = TRUE)) # count wrong catch answers
+
+n_excluded <- sum(catch_scores$n_right < 6) # excluded by the preregistered rule
+n_only_no_answer <- sum(catch_scores$n_right < 6 & catch_scores$n_wrong == 0) # excluded, but never answered a catch trial wrong
+```
+
+My preregistered rule (all 6 catch trials correct) excluded `r n_excluded` of `r nrow(catch_scores)` participants. Of these, `r n_only_no_answer` never answered a catch trial wrong. Each of them missed one catch trial by not answering in time (within 2,500 ms). Here, I re-ran the confirmatory analysis with looser rules. Everything else is the same as the confirmatory analysis.
+
+```{r catch-rules}
+# Same steps as Data preparation and the confirmatory models, with a different catch-trial rule.
+# min_correct = the fewest catch trials a person must get right to stay in.
+fit_rule <- function(min_correct) { # runs the whole analysis for one rule
+  kept_ids <- catch_scores$subject_id[catch_scores$n_right >= min_correct] # people kept by this rule
+  d <- trials %>% # all trials
+    filter(subject_id %in% kept_ids, # people kept by this rule
+           trial_kind == "main", # no catch trials
+           analyzed_stimulus == 1, # the 76 objects the paper analyzed
+           timed_out == 0) %>% # answered within the set 2.5 seconds
+    group_by(subject_id) %>% # each person separately
+    filter(abs(rt_ms - mean(rt_ms)) <= 2 * sd(rt_ms)) %>% # drop RTs > 2 SD from their own mean
+    ungroup() # back to one table
+  comp <- poly(d$congruency, 2) # linear and quadratic parts of congruency
+  d$lin <- as.numeric(scale(comp[, 1])) # linear component
+  d$quad <- as.numeric(scale(comp[, 2])) # quadratic component
+  m_lin <- glmer(accuracy ~ lin + (1 | subject_id), data = d, family = binomial) # straight line only
+  m_quad <- glmer(accuracy ~ lin + quad + (1 | subject_id), data = d, family = binomial) # straight line + U
+  list(data = d, components = comp, model = m_quad, comparison = anova(m_lin, m_quad)) # everything the table and figure need
+} # end of fit_rule()
+
+rules <- c("All 6 correct (preregistered)" = 6, # my preregistered rule
+           "At least 5 of 6" = 5, # one catch trial missed is OK
+           "At least 4 of 6" = 4, # two missed is OK
+           "No catch-trial exclusion" = 0) # everyone who completed the task
+fits <- lapply(rules, fit_rule) # run the analysis once per rule
+
+rule_table <- bind_rows(lapply(names(rules), function(r) { # one row per rule
+  f <- fits[[r]] # this rule's data and models
+  b <- fixef(f$model) # β for the intercept, lin and quad
+  s <- sqrt(diag(vcov(f$model))) # standard error of each β
+  p <- summary(f$model)$coefficients[, "Pr(>|z|)"] # p value of each β
+  chi_p <- f$comparison$`Pr(>Chisq)`[2] # p of the chi-square test
+  data.frame(Rule = r, # catch-trial rule
+             Participants = n_distinct(f$data$subject_id), # people left
+             Trials = nrow(f$data), # trials in the model
+             "Quadratic β [95% CI]" = fmt_ci(b["quad"], b["quad"] - 1.96 * s["quad"], b["quad"] + 1.96 * s["quad"]), # quadratic β with Wald CI
+             p = fmt_p(p["quad"]), # p of the quadratic β
+             "Chi-square (df = 1)" = sprintf("%.2f", f$comparison$Chisq[2]), # quadratic vs linear model
+             "All 3 criteria met" = ifelse(b["quad"] > 0 & p["quad"] < .05 & chi_p < .05, "Yes", "No"), # same three criteria as the confirmatory analysis
+             check.names = FALSE) # keep the column names as written
+})) # stack the four rows into one table
+
+knitr::kable(rule_table, format.args = list(big.mark = ","), row.names = FALSE) # print as a table
+```
+
+```{r catch-rules-figure}
+#| fig-cap: "Accuracy by scene-object congruency under each catch-trial rule. Gray dots: each of the 76 analyzed objects, averaged across participants. Blue line: the quadratic model's predicted accuracy for a typical participant, with a 95% confidence band. Dashed line: chance (50%). The top-left panel is the confirmatory figure."
+#| fig-width: 8
+#| fig-height: 6.4
+
+# Predicted curve for one rule, made the same way as the confirmatory figure
+rule_curve <- function(r) { # r = the rule's name
+  f <- fits[[r]] # this rule's data and models
+  g <- data.frame(congruency = seq(min(f$data$congruency), max(f$data$congruency), length.out = 200)) # 200 congruency values from lowest to highest
+  nc <- predict(f$components, g$congruency) # same polynomial as this rule's model
+  g$lin <- (nc[, 1] - mean(f$components[, 1])) / sd(f$components[, 1]) # same standardizing as scale()
+  g$quad <- (nc[, 2] - mean(f$components[, 2])) / sd(f$components[, 2]) # same standardizing as scale()
+  X <- model.matrix(~ lin + quad, g) # columns for the intercept, lin and quad
+  log_odds <- as.vector(X %*% fixef(f$model)) # predicted log-odds (fixed effects only)
+  se_log_odds <- sqrt(rowSums((X %*% as.matrix(vcov(f$model))) * X)) # standard error of each prediction
+  g$fit <- plogis(log_odds) # predicted accuracy (proportion)
+  g$lower <- plogis(log_odds - 1.96 * se_log_odds) # lower end of the 95% CI
+  g$upper <- plogis(log_odds + 1.96 * se_log_odds) # upper end of the 95% CI
+  g$rule <- r # which rule
+  g # return this rule's curve
+} # end of rule_curve()
+
+# Panel titles: the rule and how many people it keeps
+panel_names <- paste0(names(rules), ": ", rule_table$Participants, " participants") # e.g. "At least 5 of 6: 61 participants"
+names(panel_names) <- names(rules) # look up a title by rule name
+
+rule_curves <- bind_rows(lapply(names(rules), rule_curve)) %>% # one curve per rule
+  mutate(panel = factor(panel_names[rule], levels = panel_names)) # panels in the same order as the table
+
+rule_dots <- bind_rows(lapply(names(rules), function(r) { # one dot per object, per rule
+  fits[[r]]$data %>% # this rule's trials
+    group_by(stim_id, congruency) %>% # one group per object (keeps its congruency)
+    summarise(accuracy = mean(accuracy), .groups = "drop") %>% # one dot per object
+    mutate(rule = r) # which rule
+})) %>% # stack the dots from all four rules into one table
+  mutate(panel = factor(panel_names[rule], levels = panel_names)) # panels in the same order as the table
+
+ggplot() + # empty plot; each layer adds its own data
+  geom_hline(yintercept = 0.5, linetype = "dashed", color = "#52514e", linewidth = 0.4) + # chance
+  geom_point(data = rule_dots, aes(x = congruency, y = accuracy), # dots: object accuracy by congruency
+             color = "#52514e", alpha = 0.5, size = 1.4) + # one dot per object
+  geom_ribbon(data = rule_curves, aes(x = congruency, ymin = lower, ymax = upper), # band between lower and upper
+              fill = "#2a78d6", alpha = 0.2) + # 95% CI
+  geom_line(data = rule_curves, aes(x = congruency, y = fit), # line: predicted accuracy
+            color = "#2a78d6", linewidth = 0.9) + # model prediction (U-shaped curve)
+  facet_wrap(~ panel, ncol = 2) + # one panel per rule
+  scale_y_continuous(limits = c(0, 1), labels = scales::percent) + # y axis from 0% to 100%, shown as percents
+  labs(x = "Scene-object congruency", y = "Accuracy (% correct)") + # axis titles
+  theme_classic(base_size = 11) + # plain white background, 11 pt text
+  theme(strip.background = element_blank(), # no box around the panel titles
+        strip.text = element_text(face = "bold", hjust = 0)) # bold, left-aligned panel titles
+```
+
+```{r catch-rules-numbers}
+# Numbers for the text below
+quad_betas <- sapply(fits, function(f) fixef(f$model)["quad"]) # quadratic β for each rule
+quad_ps <- sapply(fits, function(f) summary(f$model)$coefficients["quad", "Pr(>|z|)"]) # p of each quadratic β
+left_end <- sapply(names(rules), function(r) rule_curves$fit[rule_curves$rule == r][1]) # predicted accuracy at the lowest congruency
+```
+
+The U-shape can still be seen and the quadratic β ranged from `r sprintf("%.2f", min(quad_betas))` to `r sprintf("%.2f", max(quad_betas))` (`r if (all(quad_ps < .001)) "all p < .001" else "see the table for p values"`). The quadratic β got smaller as the exclusion criteria became more lenient. With looser criteria, the low-congruency end of the curve also came down (from `r round(left_end[1] * 100)`% with the preregistered rule to `r round(left_end[4] * 100)`% with no catch-trial exclusion), closer to the original's (about 78%).
 
 ## Discussion
 
 ### Summary of Replication Attempt
 
-Open the discussion section with a paragraph summarizing the primary result from the confirmatory analysis and the assessment of whether it replicated, partially replicated, or failed to replicate the original result.  
+*Open the discussion section with a paragraph summarizing the primary result from the confirmatory analysis and the assessment of whether it replicated, partially replicated, or failed to replicate the original result.*
+
+The result I replicated is the quadratic component of scene-object congruency. In the original study, it was positive and significant (β = 0.31, 95% CI [0.24, 0.37], p < .001; p. 1745). In my replication, it was also positive and significant (β = `r sprintf("%.2f", estimates["quad"])`, 95% CI [`r sprintf("%.2f", lower["quad"])`, `r sprintf("%.2f", upper["quad"])`], `r p_text(p_values["quad"])`). The quadratic model fit better than the linear model (χ²(1) = `r sprintf("%.2f", comparison$Chisq[2])`, `r p_text(comparison$"Pr(>Chisq)"[2])`), and the linear component was not significant, as in the original study. All three preregistered criteria were met; the result replicated. The size of the quadratic effect was also close to the original's. Each estimate falls inside the other study's 95% CI.
 
 ### Commentary
 
-Add open-ended commentary (if any) reflecting (a) insights from follow-up exploratory analysis, (b) assessment of the meaning of the replication (or not) - e.g., for a failure to replicate, are the differences between original and present study ones that definitely, plausibly, or are unlikely to have been moderators of the result, and (c) discussion of any objections or challenges raised by the current and original authors about the replication attempt.  None of these need to be long.
+*Add open-ended commentary (if any) reflecting (a) insights from follow-up exploratory analysis, (b) assessment of the meaning of the replication (or not) - e.g., for a failure to replicate, are the differences between original and present study ones that definitely, plausibly, or are unlikely to have been moderators of the result, and (c) discussion of any objections or challenges raised by the current and original authors about the replication attempt. None of these need to be long.*
+
+**Exploratory analyses.**
+
+The U-shape remained present with 61, 69, and all 72 participants (quadratic β = 0.24 to 0.27, all p < .001). With more lenient rules, the low-congruency end of my curve moved closer to the original's, but the quadratic β moved further from the original's 0.31 (0.24 with all 72 participants). In Experiment 1b, the authors excluded 8 of 60 participants (13%) for the catch trials (p. 1746). This could mean my preregistered rule was stricter than theirs, or that my participants overall failed more catch trials.
+
+The second batch, which had the break screen, had a lower percentage of trials with no answer than the first batch (1.9% vs. 6.1%).
+
+**Effect size versus model fit.** My chi-square and ΔAIC are about half of the original's (43.92 vs. 90.86, and 41.92 vs. 88.86). I don't believe this suggests the effect is weaker. These numbers from my understanding, grow with the amount of data, and my model used fewer participants (45 vs. original's 69). The quadratic β (size of the effect), barely changed (0.29 vs. 0.31). With 69 participants (the at-least-4-of-6 rule in Exploratory analyses), the chi-square was 48.72. This is still lower than the original's, mostly because the quadratic β was smaller there (0.24).
+
+**The figure.** Both curves are U-shaped, with the lowest accuracy at moderate congruency (about 70% in both studies). My curve rises more at the low-congruency end (about 86% vs. about 78% in the original). Only a few scenes have congruency near 0 or above 0.75. It appears that both ends of the curve rest on few objects. The author's and I also display the data differently. The original paper has a figure that plots every trial at 0 or 1, while I plot each object's average accuracy.
+
+**Differences between the studies.**
+
+(1) Language. Congruency was computed from Chinese word meanings. The majority of my participants were not Chinese speakers (20 of 45 reported English as their native language; 8 reported Mandarin, Chinese, or Taishanese). I expected this to be the most likely source of a difference. However, the U-shape still appeared. This could suggest the pattern does not rely heavily on participants speaking the language the congruency scores were computed in, at least for these stimuli.
+
+(2) Sample size. I included 45 participants, below my planned 100–120 and just below the 46 the authors estimated for 80% power (p. 1746). The effect still appeared. Additionally, 27 of 72 participants (38%) were excluded for the catch trials, and 16 of them missed only one of the six. The all-6-correct criterion is strict (see Exploratory analyses).
+
+(3) Procedure. The break screen (second batch only), the slow-down message, and the removal of the demo scene did not change the trial itself, and the same 76 scenes were analyzed. From my perspective, I do not see these changes significantly affecting the results.
+
+**Challenges.** The paper did not include the stimuli, the catch trials, or the congruency values. The replication depended on the authors sharing their stimulus files (which they did). The paper additionally left out relevant details (total number of trials, trial order, target side, catch-trial pass criterion, practice instructions).
+
