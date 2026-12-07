@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Since Nov 28 the task files (js, css, lib, stimuli) live in paradigm/. This line makes every short path
+       on this page, like js/config.js or stimuli/scene/1.png, load from paradigm/ (paradigm/js/config.js). -->
+  <base href="paradigm/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Object Recognition Study</title>
   <!-- jsPsych 8.3.0 and plugins. Each file loads from lib/ (bundled copy, so this version never
