@@ -10,7 +10,7 @@ format:
 ---
 
 ## Project Links
-
+ 
 - GitHub repository (task code, anonymized data, analysis script): [github.com/plyfaa/su2025](https://github.com/plyfaa/su2025)
 - Preregistration (OSF): [osf.io/txrs9](https://osf.io/txrs9)
 - Replication task (test version): [plyfaa.github.io/su2025](https://plyfaa.github.io/su2025/index.html?sona_id=INSTRUCTOR&sample=test)
@@ -177,25 +177,95 @@ Preregistered replication criteria:
 
 ### Data preparation
 
-Data preparation following the analysis plan.
-	
-```{r include=F}
-### Data Preparation
+The code reads the anonymized trial file in the repo (`data/su2025_exp1a_trials-anon.csv`). Anyone can re-run it. The raw files include SONA IDs and are not on GitHub.
 
+```{r data-prep, message=FALSE, warning=FALSE}
 #### Load Relevant Libraries and Functions
 
-# install.packages(c("dplyr", "ggplot2", "lme4"))
+# install.packages() downloads the packages from CRAN.
+# Please run this once per computer. After that, when running this analysis 
+# script, skip this line (or put a # in front of it) and start from the 
+# library() lines.
+# install.packages(c("dplyr", "ggplot2", "lme4", "here"))
 
-library(dplyr) # functions for picking rows and summarizing tables
-library(ggplot2) # functions for making plots
-library(lme4) # fits the statistical model that will be used 
+# library() turns an installed package on for this R session.
+# dplyr -> filter(), group_by(), summarise(), select(), the pipe %>%.
+library(dplyr) # This contains functions for picking rows and summarizing tables
 
+# ggplot2 -> for every plot below. Reference pages: https://ggplot2.tidyverse.org/reference/
+library(ggplot2) # Functions for making plots
+
+# lme4 -> glmer() fits a logistic regression with a random intercept for each 
+# participant. 
+# Bates, D., Maechler, M., Bolker, B., & Walker, S. (2015). Fitting linear
+# mixed-effects models using lme4. Journal of Statistical Software, 67(1).
+# https://doi.org/10.18637/jss.v067.i01
+library(lme4) # fits the statistical model glmer() that will be used for the analysis
+
+# here -> here("data", "raw") builds the path .../su2025/data/raw for any computer.
+# It finds the su2025 folder by looking for su2025.Rproj, so no setwd() is needed.
+# https://here.r-lib.org/
+library(here) # builds file paths beginning from the su2025 folder 
 
 #### Import data
 
+# This lets anyone else run the analysis 
+# (without the data/raw/ folder locally)
+trials <- read.csv(here("data", "su2025_exp1a_trials-anon.csv"))
+
 #### Data exclusion / filtering
 
+# Catch trials are there to determine whether the participant was paying attention 
+# An example of a catch trial -> people see a room and then pick the room's name (e.g., kitchen
+# or bathroom) instead of an object. 
+# The paper says its 69 participants "passed the catch trials" (p. 1743) but does
+# not give the cutoff, so I require all 6 correct (preregistered).
+# A catch trial with no answer has accuracy = NA. na.rm = TRUE skips it, so it does
+# not count as correct.
+
+passed <- trials %>%
+  filter(trial_kind == "catch") %>% # catch trials only
+  group_by(subject_id) %>% # one row per person
+  summarise(n_right = sum(accuracy == 1, na.rm = TRUE)) %>% # count correct catch answers
+  filter(n_right == 6) # keep only perfect scores
+
+main <- trials %>%
+  filter(subject_id %in% passed$subject_id, # people who passed
+         trial_kind == "main", # no catch trials 
+         analyzed_stimulus == 1, # the 76 objects the paper analyzed
+         timed_out == 0) %>% # answered within the set 2.5 seconds
+  group_by(subject_id) %>% # each person separately
+  filter(abs(rt_ms - mean(rt_ms)) <= 2 * sd(rt_ms)) %>% # drop RTs > 2 SD from their own mean
+  ungroup()
+
 #### Prepare data for analysis - create columns etc.
+
+components <- poly(main$congruency, 2)
+main$lin <- as.numeric(scale(components[, 1])) # linear component
+main$quad <- as.numeric(scale(components[, 2])) # quadratic component
+```
+
+How many participants and main trials were left after each step:
+
+```{r exclusion-table}
+# Each step applies one more filter than the step before and counts what is left.
+completed <- filter(trials, trial_kind == "main")
+kept <- filter(completed, subject_id %in% passed$subject_id) # passed catch trials
+items <- filter(kept, analyzed_stimulus == 1) # 76 analyzed objects
+answered <- filter(items, timed_out == 0) # answered within 2.5 s
+
+exclusions <- data.frame(
+  Step = c("Completed the task",
+           "1. Answered all 6 catch trials correctly",
+           "2. Trials on the 76 analyzed scenes",
+           "3. Answered within 2,500 ms",
+           "4. RT within 2 SD of the person's own mean"),
+  Participants = c(n_distinct(completed$subject_id), n_distinct(kept$subject_id),
+                   n_distinct(items$subject_id), n_distinct(answered$subject_id),
+                   n_distinct(main$subject_id)),
+  Trials = c(nrow(completed), nrow(kept), nrow(items), nrow(answered), nrow(main)))
+
+knitr::kable(exclusions, format.args = list(big.mark = ","))
 ```
 
 ### Confirmatory analysis

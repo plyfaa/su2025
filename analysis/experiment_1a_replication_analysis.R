@@ -110,7 +110,7 @@ write.csv(trials, here("data", "su2025_exp1a_trials-anon.csv"), row.names = FALS
 # ----------------------------------------------------------------------------- #
 # ONLY PARTICIPANTS WHO PASSED THE CATCH TRIALS
 # ----------------------------------------------------------------------------- #
-# Catch trials are there to catch to determine whether the participant was paying attention 
+# Catch trials are there to determine whether the participant was paying attention 
 # An example of a catch trial -> people see a room and then pick the room's name (e.g., kitchen
 # or bathroom) instead of an object. 
 # The paper says its 69 participants "passed the catch trials" (p. 1743) but does
