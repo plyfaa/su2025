@@ -9,6 +9,14 @@ format:
     embed-resources: true
 ---
 
+## Project Links
+
+- GitHub repository (task code, anonymized data, analysis script): [github.com/plyfaa/su2025](https://github.com/plyfaa/su2025)
+- Preregistration (OSF): [osf.io/txrs9](https://osf.io/txrs9)
+- Replication task (test version): [plyfaa.github.io/su2025](https://plyfaa.github.io/su2025/index.html?sona_id=INSTRUCTOR&sample=test)
+- Original paper: [doi.org/10.1037/xge0001761](https://doi.org/10.1037/xge0001761)
+- Original data and code (OSF): [osf.io/m3yej](https://osf.io/m3yej)
+
 ## Introduction
 
 ### A short justification for your choice of experiment in terms of your research interests or research program. This justification should tell us why you chose this particular result.
@@ -58,9 +66,9 @@ There is no feedback given to the participants during the paradigm. The fixation
 
 **Disclosure.** Two changes were added that are not in the original paradigm. 
 
-(1) From November 17, 2026 onward (the second batch), a trial with no button press from the participant was followed with a break screen ("Please respond within 2.5 seconds!", a reminder of the instructions, and a message to take a break as long as needed). The task continued after the participant presses the space bar. 
+(1) From November 17, 2026 onward (the second batch), a trial with no button press from the participant was followed with a break screen ("Please respond within 2.5 seconds!", a reminder of the instructions, and a message to take a break as long as needed). The task continued after the participant pressed the space bar.
 
-(2) If participants press the response keys before the objects appear or answer faster than 200 ms (on 3 of the last 5 trials) --> the task pauses with a message asking the participants to slow down. 
+(2) If participants pressed the response keys before the objects appeared or answered faster than 200 ms (on 3 of the last 5 trials) --> the task paused with a message asking the participants to slow down. 
 
 **Challenges.**
 
@@ -122,6 +130,8 @@ Exceptions: see Disclosure above.
 
 ### Analysis Plan
 
+Preregistration: [osf.io/txrs9](https://osf.io/txrs9).
+
 Original authors' analysis: "We evaluated our hypotheses by comparing two models: one that included both linear and quadratic components derived from a second-order polynomial expansion of scene-object congruency (quadratic model) and another that included only a linear component (linear model)" (p. 1745).
 
 Exclusions:
@@ -129,7 +139,7 @@ Exclusions:
 1. Participants who did not answer all 6 catch trials correctly (the paper does not give a criterion; preregistered).
 2. The 14 scenes the original did not analyze (76 remain).
 3. Trials with no answer within 2,500 ms.
-4. Trials with reaction times more than 2 SD from the participant's own mean. The paper states "Trials with RTs greater or less than 2 SD were excluded" (p. 1745). However, the authors' don't mention whether this is per participant or across all participants. I applied it per participant.
+4. Trials with reaction times more than 2 SD from the participant's own mean. The paper states "Trials with RTs greater or less than 2 SD were excluded" (p. 1745). However, the authors don't mention whether this is per participant or across all participants. I applied it per participant.
 
 Preregistered replication criteria:
 
@@ -142,8 +152,9 @@ Preregistered replication criteria:
 *Explicitly describe known differences in sample, setting, procedure, and analysis plan from original study. The goal, of course, is to minimize those differences, but differences will inevitably occur. Also, note whether such differences are anticipated to make a difference based on claims in the original article or subsequent published research on the conditions for obtaining the effect.*
 
 - **Sample:** UC San Diego undergraduates through SONA, mostly English speakers, instead of Chinese university students through Naodao. Congruency was computed from Chinese word meanings, so this is where differences are most likely to stem from. The authors expect their results to hold "as long as congruency is computed on the basis of the language commonly used by the participants" (p. 1757).
+- **Setting:** Both studies ran online. The original used the Naodao platform. My replication ran in jsPsych through UC San Diego's SONA system.
 - **Procedure:** 89 main trials (instead of 90), a practice trial, a break screen after missed trials (second batch), and a slow-down message. The same 76 scenes are analyzed, so I do not expect them to change the result. 
-- **Analysis:** catch-trial criterion of all 6 correct (not reported in the original). The model with confounding variables (saliency, size, center proximity, complexity, and familiarity) was not run.
+- **Analysis:** catch-trial criterion of all 6 correct (not reported in the original). I used the random intercept model directly instead of repeating the authors' random-effects comparison. The model with confounding variables (saliency, size, center proximity, complexity, and familiarity) was not run.
  
 ### Methods Addendum (Post Data Collection)
 

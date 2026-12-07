@@ -2177,7 +2177,8 @@ vertical-align: -.125em;
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
+  <li><a href="#project-links" id="toc-project-links" class="nav-link active" data-scroll-target="#project-links">Project Links</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
   <li><a href="#a-short-justification-for-your-choice-of-experiment-in-terms-of-your-research-interests-or-research-program.-this-justification-should-tell-us-why-you-chose-this-particular-result." id="toc-a-short-justification-for-your-choice-of-experiment-in-terms-of-your-research-interests-or-research-program.-this-justification-should-tell-us-why-you-chose-this-particular-result." class="nav-link" data-scroll-target="#a-short-justification-for-your-choice-of-experiment-in-terms-of-your-research-interests-or-research-program.-this-justification-should-tell-us-why-you-chose-this-particular-result.">A short justification for your choice of experiment in terms of your research interests or research program. This justification should tell us why you chose this particular result.</a></li>
   <li><a href="#a-description-of-the-stimuli-and-procedures-that-will-be-required-to-conduct-this-experiment-and-what-the-challenges-will-be-1-2-paragraphs." id="toc-a-description-of-the-stimuli-and-procedures-that-will-be-required-to-conduct-this-experiment-and-what-the-challenges-will-be-1-2-paragraphs." class="nav-link" data-scroll-target="#a-description-of-the-stimuli-and-procedures-that-will-be-required-to-conduct-this-experiment-and-what-the-challenges-will-be-1-2-paragraphs.">A description of the stimuli and procedures that will be required to conduct this experiment, and what the challenges will be (1-2 paragraphs).</a></li>
@@ -2239,6 +2240,16 @@ vertical-align: -.125em;
 </header>
 
 
+<section id="project-links" class="level2">
+<h2 class="anchored" data-anchor-id="project-links">Project Links</h2>
+<ul>
+<li>GitHub repository (task code, anonymized data, analysis script): <a href="https://github.com/plyfaa/su2025">github.com/plyfaa/su2025</a></li>
+<li>Preregistration (OSF): <a href="https://osf.io/txrs9">osf.io/txrs9</a></li>
+<li>Replication task (test version): <a href="https://plyfaa.github.io/su2025/index.html?sona_id=INSTRUCTOR&amp;sample=test">plyfaa.github.io/su2025</a></li>
+<li>Original paper: <a href="https://doi.org/10.1037/xge0001761">doi.org/10.1037/xge0001761</a></li>
+<li>Original data and code (OSF): <a href="https://osf.io/m3yej">osf.io/m3yej</a></li>
+</ul>
+</section>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <section id="a-short-justification-for-your-choice-of-experiment-in-terms-of-your-research-interests-or-research-program.-this-justification-should-tell-us-why-you-chose-this-particular-result." class="level3">
@@ -2303,8 +2314,8 @@ vertical-align: -.125em;
 <p>There is no feedback given to the participants during the paradigm. The fixation duration is set according to the text (p. 1745) rather than the Figure 2B caption, which says 500–800 ms. The 2,500 ms response limit comes from Figure 2B (“Max. 2,500 ms”).</p>
 <p><strong>Disclosure.</strong> Two changes were added that are not in the original paradigm.</p>
 <ol type="1">
-<li><p>From November 17, 2026 onward (the second batch), a trial with no button press from the participant was followed with a break screen (“Please respond within 2.5 seconds!”, a reminder of the instructions, and a message to take a break as long as needed). The task continued after the participant presses the space bar.</p></li>
-<li><p>If participants press the response keys before the objects appear or answer faster than 200 ms (on 3 of the last 5 trials) –&gt; the task pauses with a message asking the participants to slow down.</p></li>
+<li><p>From November 17, 2026 onward (the second batch), a trial with no button press from the participant was followed with a break screen (“Please respond within 2.5 seconds!”, a reminder of the instructions, and a message to take a break as long as needed). The task continued after the participant pressed the space bar.</p></li>
+<li><p>If participants pressed the response keys before the objects appeared or answered faster than 200 ms (on 3 of the last 5 trials) –&gt; the task paused with a message asking the participants to slow down.</p></li>
 </ol>
 <p><strong>Challenges.</strong></p>
 <ol type="1">
@@ -2353,13 +2364,14 @@ vertical-align: -.125em;
 </section>
 <section id="analysis-plan" class="level3">
 <h3 class="anchored" data-anchor-id="analysis-plan">Analysis Plan</h3>
+<p>Preregistration: <a href="https://osf.io/txrs9">osf.io/txrs9</a>.</p>
 <p>Original authors’ analysis: “We evaluated our hypotheses by comparing two models: one that included both linear and quadratic components derived from a second-order polynomial expansion of scene-object congruency (quadratic model) and another that included only a linear component (linear model)” (p. 1745).</p>
 <p>Exclusions:</p>
 <ol type="1">
 <li>Participants who did not answer all 6 catch trials correctly (the paper does not give a criterion; preregistered).</li>
 <li>The 14 scenes the original did not analyze (76 remain).</li>
 <li>Trials with no answer within 2,500 ms.</li>
-<li>Trials with reaction times more than 2 SD from the participant’s own mean. The paper states “Trials with RTs greater or less than 2 SD were excluded” (p. 1745). However, the authors’ don’t mention whether this is per participant or across all participants. I applied it per participant.</li>
+<li>Trials with reaction times more than 2 SD from the participant’s own mean. The paper states “Trials with RTs greater or less than 2 SD were excluded” (p. 1745). However, the authors don’t mention whether this is per participant or across all participants. I applied it per participant.</li>
 </ol>
 <p>Preregistered replication criteria:</p>
 <ol type="1">
@@ -2373,8 +2385,9 @@ vertical-align: -.125em;
 <p><em>Explicitly describe known differences in sample, setting, procedure, and analysis plan from original study. The goal, of course, is to minimize those differences, but differences will inevitably occur. Also, note whether such differences are anticipated to make a difference based on claims in the original article or subsequent published research on the conditions for obtaining the effect.</em></p>
 <ul>
 <li><strong>Sample:</strong> UC San Diego undergraduates through SONA, mostly English speakers, instead of Chinese university students through Naodao. Congruency was computed from Chinese word meanings, so this is where differences are most likely to stem from. The authors expect their results to hold “as long as congruency is computed on the basis of the language commonly used by the participants” (p. 1757).</li>
+<li><strong>Setting:</strong> Both studies ran online. The original used the Naodao platform. My replication ran in jsPsych through UC San Diego’s SONA system.</li>
 <li><strong>Procedure:</strong> 89 main trials (instead of 90), a practice trial, a break screen after missed trials (second batch), and a slow-down message. The same 76 scenes are analyzed, so I do not expect them to change the result.</li>
-<li><strong>Analysis:</strong> catch-trial criterion of all 6 correct (not reported in the original). The model with confounding variables (saliency, size, center proximity, complexity, and familiarity) was not run.</li>
+<li><strong>Analysis:</strong> catch-trial criterion of all 6 correct (not reported in the original). I used the random intercept model directly instead of repeating the authors’ random-effects comparison. The model with confounding variables (saliency, size, center proximity, complexity, and familiarity) was not run.</li>
 </ul>
 </section>
 <section id="methods-addendum-post-data-collection" class="level3">
