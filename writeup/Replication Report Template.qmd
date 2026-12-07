@@ -81,79 +81,77 @@ I planned for 100–120 participants, more than twice the 46 needed for 80% powe
 
 ### Planned Sample
 
-Planned sample size and/or termination rule, sampling frame, known demographics if any, preselection rules if any.
+*Planned sample size and/or termination rule, sampling frame, known demographics if any, preselection rules if any.*
 
-Original: "69 participants (37 participants reported their gender as female, 32 as male; age: M = 23.01 years, SD = 2.55)."
+Original: "69 participants (37 participants reported their gender as female, 32 as male; age: M = 23.01 years, SD = 2.55)" who "provided signed informed consent, had normal or corrected-to-normal vision" (p. 1743).
 
-I'm aiming for ~100-120 participants through UCSD's SONA system. 
+Planned: 100–120 participants through UC San Diego's SONA system.
 
-Eligibility: 18 or older, fluent in English, normal or corrected-to-normal vision, and a laptop or desktop computer with a keyboard. No other selection criteria. 
+Eligibility: 18 or older, fluent in English, normal or corrected-to-normal vision, and a laptop or desktop computer with a keyboard. 
 
-I also plan to collect age, gender, first language and years speaking English. Most SONA participants are undergraduates so this sample will most likely be younger than the original study and may also include individuals whose first language is not English. 
-
-"All participants provided signed informed consent, had normal or
-corrected-to-normal vision."
+At the end of the replication study, participants reported their native language and how many years they have spoken English. Most UC San Diego SONA participants are undergraduates. Consequently, this sample is likely younger than the original and includes participants whose first language is not English.
 
 ### Materials
 
-All materials - can quote directly from original article - just put the text in quotations and note that this was followed precisely.  Or, quote directly and just point out exceptions to what was described in the original article.
+*All materials - can quote directly from original article - just put the text in quotations and note that this was followed precisely. Or, quote directly and just point out exceptions to what was described in the original article.*
 
-I plan to use the original stimulus set and have emailed the author (Dr. Xiaowei Ding) listed to contact on the paper (they have responded, but have not provided the set yet). 
+The authors shared their original stimulus set, which was used in the replication study. 
 
-Scene stimuli: "90 scene images were included in the stimulus set, 49 of which were obtained from the SCEGRAM database (Öhlschläger & Võ, 2017), 11 from the Berlin Object in Scene database (Mohr et al., 2016), and an additional 30 from the Internet" (p. 1743). Each scene contains one target object.
+Scene stimuli: "90 scene images were included in the stimulus set, 49 of which were obtained from the SCEGRAM database (Öhlschläger & Võ, 2017), 11 from the Berlin Object in Scene database (Mohr et al., 2016), and an additional 30 from the Internet" (p. 1743). 
 
-Alternatives: "In the two alternatives of each trial, there was always a target object appearing in the scene and a lure item. The lure items were obtained from the Internet. Lures always belonged to the same category as the target, but were different exemplars" (p. 1743).
+Catch trials: the authors' six catch scenes and answer screens, each scene followed by two scene names.
 
-Catch trials. Six catch scenes, each followed by two scene names. The paper does not list them and I've requested them in the email. If they are not available I plan to use six SCEGRAM scenes that are not in the main set. 
+Congruency: "We used the Chinese version of ConceptNet Numberbatch to generate semantic vectors.... We calculated the semantic similarity between the scene vector and the object vector (i.e., the cosine similarity of the vectors...)" (p. 1743).
+--> I used the authors' published scores, so congruency is identical to the original. The exception is that the scores come from Chinese, while the majority of my participants are English speakers (see Challenges above).
 
-"We used the Chinese version of ConceptNet Numberbatch to generate semantic vectors.... We calculated the semantic similarity between the scene vector and the object vector (i.e., the cosine similarity of the vectors...)" (p. 1743).
---> I will use the English Numberbatch version. The authors expected this to work: "We expect that our results can be extended as long as congruency is computed on the basis of the language commonly used by the participants" (p. 1757).
+### Procedure 
 
-### Procedure	
+*Can quote directly from original article - just put the text in quotations and note that this was followed precisely. Or, quote directly and just point out exceptions to what was described in the original article.*
 
-Can quote directly from original article - just put the text in quotations and note that this was followed precisely.  Or, quote directly and just point out exceptions to what was described in the original article.
+Followed precisely (p. 1745):
 
-1. Each trial begins with a fixation cross (800-1,000 ms, randomly selected from a uniform distribution). 
-2. Then, a scene display lasting 2,500 ms is presented on the screen. 
-3. After another fixation cross (500 ms), two alternatives are presented on the screen. Participants performed a 2AFC task in which they selected the alternative that had appeared in the scene. Participants pressed 'F' for left and 'J' for right on the keyboard to indicate which side they believed the target object appeared on. 
-4. In addition, six catch trials assessed participants' engagement. In these trials, a scene picture (e.g., bathroom) was presented, followed by a 2AFC question asking participants to identify the category of the scene they had just seen (e.g., kitchen or bathroom)" (p. 1745).
+1. "Each trial started with a fixation cross (800-1,000 ms, randomly selected from a uniform distribution)."
+2. "Subsequently, a scene display lasting 2,500 ms is presented on the screen."
+3. "After another fixation cross (500 ms), two alternatives were presented on the screen. Participants performed a 2AFC task in which they selected the alternative that had appeared in the scene. Participants pressed 'F' for left and 'J' for right on the keyboard to indicate which side they believed the target object appeared on."
+4. "In addition, six catch trials were interspersed to assess participants' engagement. In these trials, a scene picture (e.g., bathroom) was presented, followed by a 2AFC question asking participants to identify the category of the scene they had just seen (e.g., kitchen or bathroom)."
 
-Stimuli selection: "scene stimuli with a broad range of scene-object congruencies." 
+### Analysis Plan
 
-"all selected stimuli underwent a rigorous screening process using a questionnaire. An additional 12 participants (seven females; M = 22.83 years, SD = 1.07 years; undergraduate and graduate students of Sun Yat-sen University) completed the questionnaire. They were asked to name the scene and the target objects and to rate the congruency between the two using a 7-point Likert scale. The naming results were then cross-checked by two independent observers. Only stimuli correctly identified by more than 10 participants were retained for inclusion in the stimulus set." 
+Original authors' analysis: "We evaluated our hypotheses by comparing two models: one that included both linear and quadratic components derived from a second-order polynomial expansion of scene-object congruency (quadratic model) and another that included only a linear component (linear model)" (p. 1745).
 
-Familiarity ratings: 90 object names will be shown to each participant with no image. The question reads “How familiar is this object to you?” and participants click a number from 1 (not at all familiar) to 10 (very familiar). No time limit. The 10-point scale matches the original.
+Exclusions:
 
-### Analysis Plan 
+1. Participants who did not answer all 6 catch trials correctly (the paper does not give a criterion; preregistered).
+2. The 14 scenes the original did not analyze (76 remain).
+3. Trials with no answer within 2,500 ms.
 
-Original: "We evaluated our hypotheses by comparing two models: one that included both linear and quadratic components derived from a second-order polynomial expansion of scene-object congruency (quadratic model) and another that included only a linear component (linear model)." (p. 1745).
+Preregistered replication criteria:
 
-I plan to reuse the four image-based covariates and collect new familiarity ratings.
-
-"We also considered some confounding variables: saliency, size, center proximity, complexity, and familiarity, which were included in the further regression model analysis to control for their potential effects. For saliency, we calculated the saliency rank within 15 simulated fixations using the Saliency Toolbox (Walther & Koch, 2006)."
-
-**Clarify key analysis of interest here**  You can also pre-specify additional analyses you plan to do.
+1. The quadratic β is positive (a U-shape).
+2. The quadratic β has p < .05.
+3. The quadratic model fits better than the linear model (chi-square p < .05).
 
 ### Differences from Original Study
 
-Explicitly describe known differences in sample, setting, procedure, and analysis plan from original study.  The goal, of course, is to minimize those differences, but differences will inevitably occur.  Also, note whether such differences are anticipated to make a difference based on claims in the original article or subsequent published research on the conditions for obtaining the effect.
+*Explicitly describe known differences in sample, setting, procedure, and analysis plan from original study. The goal, of course, is to minimize those differences, but differences will inevitably occur. Also, note whether such differences are anticipated to make a difference based on claims in the original article or subsequent published research on the conditions for obtaining the effect.*
 
-- More participants will be tested compared to the original study (account for data loss). 
-- English vs Chinese speaking participants. I expect there to be some slight differences here especially as I plan to recollect the ratings. 
-
+- **Sample:** UC San Diego undergraduates through SONA, mostly English speakers, instead of Chinese university students through Naodao. Congruency was computed from Chinese word meanings, so this is where differences are most likely to stem from. The authors expect their results to hold "as long as congruency is computed on the basis of the language commonly used by the participants" (p. 1757).
+- **Procedure:** 89 main trials (instead of 90), a practice trial, a break screen after missed trials (second batch), and a slow-down message. The same 76 scenes are analyzed, so I do not expect them to change the result. 
+- **Analysis:** catch-trial criterion of all 6 correct (not reported in the original). The model with confounding variables (saliency, size, center proximity, complexity, and familiarity) was not run.
+ 
 ### Methods Addendum (Post Data Collection)
 
-You can comment this section out prior to final report with data collection.
-
 #### Actual Sample
-  Sample size, demographics, data exclusions based on rules spelled out in analysis plan
+
+- 72 participants completed the task. 16 in the first batch (November 13–16, 2026) and 56 in the second batch (from November 17, 2026).
+- 45 participants answered all 6 catch trials correctly (9 first batch, 36 second batch). 27 were excluded.
+- Trials: 3,420 on the 76 analyzed scenes --> 3,332 answered within 2,500 ms --> 3,195 after the RT exclusion.
+- Native language of the 45 included participants: English 20, Spanish 11, Mandarin/Chinese 7, Tagalog 2, English and Spanish 1, Hindi 1, Taishanese 1, Turkish 1, Vietnamese 1. Years speaking English: M = 17.49, SD = 4.59, range 5–23.
 
 #### Differences from pre-data collection methods plan
-  Any differences from what was described as the original plan, or “none”.
 
-
-#########################################################################################################
-
+- **Sample size:** 45 included participants, below the planned 100–120. 
+- **Break screen:** added from November 17, 2026 (second batch) onward.
 
 ## Results
 
