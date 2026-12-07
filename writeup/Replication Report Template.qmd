@@ -31,7 +31,7 @@ The authors found a U-shaped relationship between scene-object congruency and ac
 
 Experiments 1a and 1b use the same stimuli and the same exemplar identification task. Participants view a scene for 2,500 ms, then choose which of two objects appeared in the scene (p. 1746). The difference between the two experiments is how scene-object congruency is measured. In Experiment 1a, congruency is computed from stimulus labels. Whereas, in Experiment 1b, after the identification task, participants filled out a questionnaire naming every scene and object in the stimulus set (e.g., scene: bathroom, object: umbrella). The authors then recomputed congruency for each trial from each participant's own names, which they call "participant-naming-derived congruency" (pp. 1746–1747).
 
-I initially planned to replicate both experiments. Due to capacity, I decided to replicate only Experiment 1a. 
+I initially had planned to replicate both experiments. However, due to time constraints, I decided to only replicate Experiment 1a. 
 
 ### A description of the stimuli and procedures that will be required to conduct this experiment, and what the challenges will be (1-2 paragraphs).
 
@@ -667,7 +667,7 @@ The U-shape can still be seen and the quadratic β ranged from `r sprintf("%.2f"
 
 *Open the discussion section with a paragraph summarizing the primary result from the confirmatory analysis and the assessment of whether it replicated, partially replicated, or failed to replicate the original result.*
 
-The result I replicated is the quadratic component of scene-object congruency. In the original study, it was positive and significant (β = 0.31, 95% CI [0.24, 0.37], p < .001; p. 1745). In my replication, it was also positive and significant (β = `r sprintf("%.2f", estimates["quad"])`, 95% CI [`r sprintf("%.2f", lower["quad"])`, `r sprintf("%.2f", upper["quad"])`], `r p_text(p_values["quad"])`). The quadratic model fit better than the linear model (χ²(1) = `r sprintf("%.2f", comparison$Chisq[2])`, `r p_text(comparison$"Pr(>Chisq)"[2])`), and the linear component was not significant, as in the original study. All three preregistered criteria were met; the result replicated. The size of the quadratic effect was also close to the original's. Each estimate falls inside the other study's 95% CI.
+The result I replicated is the quadratic component of scene-object congruency. In the original study, it was positive and significant (β = 0.31, 95% CI [0.24, 0.37], p < .001; p. 1745). In my replication, it was also positive and significant (β = `r sprintf("%.2f", estimates["quad"])`, 95% CI [`r sprintf("%.2f", lower["quad"])`, `r sprintf("%.2f", upper["quad"])`], `r p_text(p_values["quad"])`). The quadratic model fit better than the linear model (χ²(1) = `r sprintf("%.2f", comparison$Chisq[2])`, `r p_text(comparison$"Pr(>Chisq)"[2])`), and the linear component was not significant, as in the original study. All three preregistered criteria were met; the result replicated. The size of the quadratic effect was also close to the original's. Each estimate is within the original study's 95% CI.
 
 ### Commentary
 
@@ -681,7 +681,7 @@ The second batch, which had the break screen, had a lower percentage of trials w
 
 **Effect size versus model fit.** My chi-square and ΔAIC are about half of the original's (43.92 vs. 90.86, and 41.92 vs. 88.86). I don't believe this suggests the effect is weaker. These numbers, from my understanding, grow with the amount of data, and my model used fewer participants (45 vs. original's 69). The quadratic β (size of the effect) barely changed (0.29 vs. 0.31). With 69 participants (the at-least-4-of-6 rule in Exploratory analyses), the chi-square was 48.72. This is still lower than the original's, mostly because the quadratic β was smaller there (0.24).
 
-**The figure.** Both curves are U-shaped, with the lowest accuracy at moderate congruency (about 70% in both studies). My curve rises more at the low-congruency end (about 86% vs. about 78% in the original). Only a few scenes have congruency near 0 or above 0.75. It appears that both ends of the curve rest on few objects. The authors and I also display the data differently. The original paper has a figure that plots every trial at 0 or 1, while I plot each object's average accuracy.
+**The figure.** Both curves are U-shaped, with the lowest accuracy at moderate congruency (about 70% in both studies). My curve rises more at the low-congruency end (about 86% vs. about 78% in the original). Only a few scenes have congruency near 0 or above 0.75. It appears that both ends of the curve rely on a few objects. The authors and I also display the data differently. The original paper has a figure that plots every trial at 0 or 1, while I plot each object's average accuracy.
 
 **Differences between the studies.**
 
